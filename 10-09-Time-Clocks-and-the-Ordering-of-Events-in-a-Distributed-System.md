@@ -13,7 +13,7 @@ This paper has a section called "Ordering the Events Totally" that contains seve
 
 #### Discussion summary for Q1
 
-The layout of that section is indeed confusing and would read better if broken into its components. We agreed discussion that the section can be subdivided into the following topics: 
+The layout of that section is indeed confusing and would read better if broken into its components. We agreed during discussion that the section can be subdivided into the following topics: 
 
 (1) The introduction of total ordering
 (2) The application of total ordering
@@ -48,9 +48,9 @@ The first paper highlights the following intrinsic differences of distributed sy
 
 On latency, Lamport brings up the topic of latency in the example of total ordering v.s. central scheduling process
 
-On mutual exclusion, mutual exclusion itself can be considered a memory access problem. If one process has claimed a certain memory address, other processes cannot claim it. Resolving his is one of the potential applications of total ordering.
+On mutual exclusion, mutual exclusion itself can be considered a memory access problem. If one process has claimed a certain memory address, other processes cannot claim it. Resolving this is one of the potential applications of total ordering.
 
-Of the four main paper topics, Concurrency is the most relevant for this paper, because without concurrency, there is no synchronization. Determining the order of events happed on multiple machines is a concurrency problem.
+Of the four main paper topics, concurrency is the most relevant for this paper, because without concurrency, there is no synchronization. Determining the order of events happed on multiple machines is a concurrency problem.
 
 Finally, as for partial failure, the paper said it is beyond the scope. 
 
@@ -67,16 +67,3 @@ My experience matches Lamport's: the stuff about state machines is not the part 
 #### Discussion summary for Q4 (if we get to it)
 
 There was minimal discussion on this, but it was noted that this section was hard to find for two obvious reasons. First, this section was crammed between two major portions of the paper, and it only stood out during this reading because we stopped before the physical clocks section. Second is that this portion of the paper didn't get its own heading, which was pointed out during question 1.
-
-## Errata
-
-Typos or other issues found in the paper:
-
-[TODO for scribes]
-
-## Other
-
-Any interesting points or questions from the group discussion that didn't fit
-above:
-
-[TODO for scribes]
