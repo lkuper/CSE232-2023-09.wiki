@@ -2,7 +2,8 @@
 
 ## Paper overview
 
-[TODO for scribes]
+This paper highlights the significance of the concept of the "happened before" relationship in distributed systems. It introduces a "logical clock", which in turn defines a partial ordering of the events.
+Then, a special system implementation is introduced in order to totally order the events. This algorithm can solve the synchronization problem.
 
 ## Discussion questions
 
@@ -12,7 +13,14 @@ This paper has a section called "Ordering the Events Totally" that contains seve
 
 #### Discussion summary for Q1
 
-[TODO for scribes]
+The layout of that section is indeed confusing and would read better if broken into its components. We agreed discussion that the section can be subdivided into the following topics: 
+
+(1) The introduction of total ordering
+(2) The application of total ordering
+(3) How to develop a total ordering given a partial ordering
+(4) Using state machines to solve synchronization problems.
+
+During discussion, another way of splitting the content was proposed, this being to split between theory and implementation.
 
 ### Q2
 
@@ -20,7 +28,15 @@ This paper has a section called "Ordering the Events Totally" that contains seve
 
 #### Discussion summary for Q2
 
-[TODO for scribes]
+On the non-uniqueness of a total ordering, during discussion we determined the important component is that total orderings contain arbitrary orderings of concurrent events. Given with Lamport clocks we can't determine the order of concurrent events, these events can appear in any order when generating a total order.
+
+Concurrent events exist in the first place due to the sender-receiver mechanism described in Lamport's paper, we only know some events happed before some other events. 
+But there are also some events that are just concurrent or independent, meaning they can have multiple correct orders.
+In this case, the total ordering is not unique. The Clock refers to the logical clock.
+
+Partial ordering is unique as it focuses on causal event relationships, whereas total ordering uses clock systems like Lamport clocks to sequence all events, leading to potentially varied but correct sequences. While partial ordering strictly follows causality, total ordering seeks clarity in ambiguities left by the partial order.
+
+Most of the discussion for this question centered around the "correctness" of different total orders. One side of the argument noted that due to disagreements between total orders, processes could desynchronize, and therefore not all total orders are correct. On the other side of the argument, it was noted that all total orders in isolation could be considered correct, as each one correctly represents a consistent causal ordering. The ultimate outcome of this portion of the discussion was that while all total orderings  in isolation are correct, it's critically important that all processes in a distributed system agree on the same total ordering.
 
 ### Q3
 
@@ -28,7 +44,15 @@ This paper has a section called "Ordering the Events Totally" that contains seve
 
 #### Discussion summary for Q3
 
-[TODO for scribes]
+The first paper highlights the following intrinsic differences of distributed system: (1) Latency; (2) Memory Access; (3) Partial Failure; (4) Concurrency.
+
+On latency, Lamport brings up the topic of latency in the example of total ordering v.s. central scheduling process
+
+On mutual exclusion, mutual exclusion itself can be considered a memory access problem. If one process has claimed a certain memory address, other processes cannot claim it. Resolving his is one of the potential applications of total ordering.
+
+Of the four main paper topics, Concurrency is the most relevant for this paper, because without concurrency, there is no synchronization. Determining the order of events happed on multiple machines is a concurrency problem.
+
+Finally, as for partial failure, the paper said it is beyond the scope. 
 
 ### Q4 (optional, if you have time)
 
@@ -42,7 +66,7 @@ My experience matches Lamport's: the stuff about state machines is not the part 
 
 #### Discussion summary for Q4 (if we get to it)
 
-[TODO for scribes]
+There was minimal discussion on this, but it was noted that this section was hard to find for two obvious reasons. First, this section was crammed between two major portions of the paper, and it only stood out during this reading because we stopped before the physical clocks section. Second is that this portion of the paper didn't get its own heading, which was pointed out during question 1.
 
 ## Errata
 
