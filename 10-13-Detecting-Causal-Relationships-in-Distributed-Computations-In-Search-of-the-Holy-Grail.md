@@ -2,7 +2,15 @@
 
 ## Paper overview
 
-[TODO for scribes]
+Despite considerable research efforts, developing a distributed system is challenging due to the inherent nondeterministic behavior of such systems. This arises from the difficulty in determining the causal relationships among events, which is necessary for ensuring that events are processed in a valid order. Therefore, the motivation of this paper is to propose approaches for analyzing causal relationships and related concepts, providing programmers with the means to construct mature distributed systems.
+
+The key insight of this paper lies in the compilation of existing research results on causal relationships. Specifically, it analyzes an extension to Lamport clocks, a previous solution for ordering events, that was independently thought up by several different people.
+
+The main contributions of the paper are:
+1. Recaps the concept of  Lamport's time diagram with more accurate representation of causal relationships.
+2. Shows an existing method for determining a partial ordering of messages using Lamport clocks
+3. Discusses how Lamport clocks do not capture enough information to determine causality of a message, but are more practical than attaching the full causal history.
+4. Extends Lamport clocks into vector clocks, which capture the causal history of the message without taking an unbounded amount of space.
 
 ## Discussion questions
 
@@ -12,7 +20,7 @@
 
 #### Discussion summary for Q1
 
-[TODO for scribes]
+While adding an event to a set may be cheap, this set would get very large over time. Having to include the entire set of events in all communications would clog up the network quickly. By the definition of causality, any event on a process causally depends on all prior events known to that process. Because of this, we can achieve the same effect of tracking all known events by just tracking the most recent event we know about on each process without weakening our causality tracking.
 
 ### Q2
 
@@ -20,7 +28,16 @@
 
 #### Discussion summary for Q2
 
-[TODO for scribes]
+To keep vector sizes small in a large system, we could break the processes into small groups and then designate group leaders. Group members would only need to track clocks for their fellow members, while group leaders would also need to track clocks for their fellow leaders. We could even have a multitiered system to prevent the list of group leaders from growing too large.
+
+A central manager could be another solution, but that would create a single point of failure and would also not scale well. The central manager would actually provide a total ordering, which can be stronger than causality, but it's highly inefficient.
+
+Another solution could be using a gossip protocol.
+
+*Anne-Marie Kermarrec and Maarten van Steen. 2007. Gossiping in distributed systems. SIGOPS Oper. Syst. Rev. 41, 5 (October 2007), 2–7. https://doi.org/10.1145/1317379.1317381*
+ 
+*https://en.wikipedia.org/wiki/Gossip_protocol*
+
 
 ### Q3
 
@@ -34,17 +51,28 @@ With your group, brainstorm ways in which you've heard the term "consistency" us
 
 #### Discussion summary for Q3
 
-[TODO for scribes]
+A few definitions:
+ - Consistent/total ordering - all processes deliver messages in the same order
+ - Replication consistency - processes which have copies of the same data agree on what that data is
+     - Sequential consistency - every process observe an identical sequence of order. However, the ordering does not need to be the same as the real-time ordering
+     - Strong consistency - always agree on most recent thing before returning it
+     - Eventual consistency - will eventually agree on something
+     - Causal consistency - will agree enough that no client can tell the difference, causally
+ - Consistent snapshots - no missing causal dependencies
+ - Consistent hashing - way of routing messages that does not change when processes enter and exit the system
+ - Log consistency - Logs always accurately reflect order that messages were delivered
 
 ## Errata
 
 Typos or other issues found in the paper:
 
-[TODO for scribes]
+None noted by scribes.
 
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-[TODO for scribes]
+For a system with high churn (drop-in/drop-out), a vector clock may be a bad idea. For these systems we will often have some "permanent" systems which communicate using vector clocks. Any communication between "non-permanent" systems must be routed through a "permanent" system to provide an ordering. This solution could result in false causal dependencies, so for optimization purposes additional metadata may be used to identify which dependencies are actually needed.
+
+Alternative solutions include using a hash table that expires entries after a certain amount of time without updates or only including the vector clock in some messages. The latter is more useful in gossip systems.
