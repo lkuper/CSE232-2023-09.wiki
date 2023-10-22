@@ -18,7 +18,7 @@ TBD
 
 TBD
 
-#### Discussion summary for Q1
+#### Discussion summary for Q2
 
 [TODO for scribes]
 
@@ -26,7 +26,7 @@ TBD
 
 TBD
 
-#### Discussion summary for Q2
+#### Discussion summary for Q3
 
 [TODO for scribes]
 
