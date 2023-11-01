@@ -14,7 +14,12 @@ In the "Proving CAP" section of page 2, it is clear to me that message loss duri
 
 #### Discussion summary for Q1
 
-[TODO for scribes]
+Suppose we have two processes, namely P1 and P2. Assume that both the processes belong to different partitions, and each process holds the value of a variable x. However, suppose the value of x with P1 is 5 and with P2 is 6. Since the two processes belong to different partitions, they cannot communicate with each other. So, when a client requests for the value of x to P1, it has two options:
+1. Either respond to the client's request with the value of x it has, which in this case is 5. Here, we ensure availability by promptly responding to the user's request, at the cost being consistent.
+
+2. The other option is to wait for the partition to resolve, in which case both the processes will be able to agree to a consistent value of x and then respond. Doing so ensures consistency, at the cost of being unavailable to attend to the client's request.
+
+Since availability and consistency are canonical examples of liveness and safety properties respectively, we can conclude that there is an evident tradeoffs between the two properties. As the CAP conjecture states, as long as systems are prone to network partitions, consistency and availability will always be in tension, making it inherently difficult to achieve with simultaneously.
 
 ### Q2
 
