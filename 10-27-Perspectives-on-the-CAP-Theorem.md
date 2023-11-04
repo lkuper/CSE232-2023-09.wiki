@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-[TODO for scribes]
+This paper takes another look at the CAP Theorem, and recontextualizes it as a specific instance of the more general safety-liveliness tradeoff. The paper then goes on to discuss other theoretical and practical examples of the safety-liveliness tradeoff. The authors survey theoretical works that examine the problem of consensus and the different gradations of safety-liveliness tradeoffs that can be applied to that problem. They also survey of practical solutions to the safety-liveliness tradeoffs, describing methods like Best Effort Availability, Best Effort Consistency, and partitioning a system to subcomponents with different consistency/availability needs.
 
 ## Discussion questions
 
@@ -70,11 +70,11 @@ High Speed Trading/ Stock markets - Data is again really sensitive
 
 Typos or other issues found in the paper:
 
-[TODO for scribes]
+N/A
 
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-[TODO for scribes]
+N/A
