@@ -35,7 +35,17 @@ In the CAP theorem, what is the importance of mentioning “Partition tolerance�
 
 #### Discussion summary for Q2
 
-[TODO for scribes]
+*Response to Yunqian Cheng's question*
+
+In a realistic distributed system there will always be a possibility of partition faults. A completely partition tolerant system is not possible. Therefore, a distributed system will always have a possibility of unreliability. A completely partition tolerant would have no failure ever. 
+One could try to mitigate partitions by having backup channels between processes, but a partition would still be possible in the case that all backup channels fail.
+An alternate way to go about the issue is to assume that partition is inherent to any distributed system and manually induce or design partitions intelligently in order to ensure liveliness and safety. In the case of AWS, they have many ways of surviving network partitions. If one availability center goes down, they can still communicate with each other. This illustrates that a partition-tolerant system is designed to maintain some level of operability despite partitions. If you build a system to be fault tolerant, but you can’t make it certain to never have partition failure. 
+
+*Response to Michael Soebroto's question*
+
+Consistency and Availability only arise because there might be partitions. If there is a local system, it will always be consistent and available but then won’t be a distributed system. So you will be sacrificing the system. 
+Another way one might “sacrifice” partition tolerance is by assuming that the system is distributed but will never have a partition. In this case, the complexity of dealing with partitions is passed off to a lower level of abstraction. In practice this should not be done because it is impossible to build a distributed system that is completely void of partitions.
+
 
 ### Q3
 
@@ -45,7 +55,16 @@ In this paper, it states that "In the case of consensus, safety and liveness are
 
 #### Discussion summary for Q3
 
-[TODO for scribes]
+Consistency (Yes) - Liveness (No)
+Amazon - You would want users to have the consistent data if they will be buying an item, if the item is already purchased user should know that so that the same item is not bough twice. I also want my shopping cart to be exactly as I expect, and I’m willing to sacrifice availability. I don’t want to see an item I paid for missing. 
+
+Consistency (No) - Liveness (Yes)
+Social Media - I would want people to have access to my social media, but if the content is slightly out of date, it’s not a huge issue. If the number of “likes” varies, that’s okay compared to people not being able to see/access your post. 
+
+Consistency (Yes) - Liveness (Yes) - Risky
+Banking - Data is really sensitive, and important so you want consistency and availability. Also, if an individual is withdrawing money it is imperative that the account reflect correct amount. 
+High Speed Trading/ Stock markets - Data is again really sensitive
+
 
 ## Errata
 
