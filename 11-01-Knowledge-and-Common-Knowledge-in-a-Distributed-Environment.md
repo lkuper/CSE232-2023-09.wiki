@@ -94,11 +94,11 @@ This problem is similar to the coordinated attack problem. Even if we had a broa
 
 Typos or other issues found in the paper:
 
-[TODO for scribes]
+N/A
 
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-[TODO for scribes]
+N/A
