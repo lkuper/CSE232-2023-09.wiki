@@ -28,7 +28,7 @@ Chain replication can be a bit slow if the chain is large, especially during wri
 
 *Lindsey adds:*
 
-Take a look at Figure 2 of the [RADOS paper](https://ceph.io/assets/pdfs/weil-rados-pdsw07.pdf)), which illustrates splay replication, which sounds a lot like Hamza's suggestion.  How, specifically, do you think splay replication might improve on chain replication and primary-backup replication?
+Take a look at Figure 2 of the [RADOS paper](https://ceph.io/assets/pdfs/weil-rados-pdsw07.pdf), which illustrates splay replication, which sounds a lot like Hamza's suggestion.  How, specifically, do you think splay replication might improve on chain replication and primary-backup replication?
 
 #### Discussion summary for Q2
 
