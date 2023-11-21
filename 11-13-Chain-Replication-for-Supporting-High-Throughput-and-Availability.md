@@ -50,7 +50,7 @@ Take a look at Figure 2 of the [RADOS paper](https://ceph.io/assets/pdfs/weil-ra
 
 In both the proposed method and splay replication, the broadcast mechanism increases system complexity, requiring careful handling of order, failures, and the broadcast process. Broadcasting updates and commit messages require meticulous attention to consistency and ordering to is needed ensure updates are applied correctly on all nodes. Also, parallel message broadcasting enhances performance, but raises network traffic, posing potential issues in scenarios with limited bandwidth or high contention.
 
-It should be noted that in the proposed methods, only writes would be faster. Queries, which are requested directly to the tail, would take the same amount of time.
+It should be noted that in the proposed method, only writes would be faster. Queries, which are requested directly to the tail, would take the same amount of time.
 
 ### Q3
 
