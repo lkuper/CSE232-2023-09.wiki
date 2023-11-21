@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-In this paper, the authors propose chain replication for storage services that need query and update mechanisms. This authors address the issue of achieving high throughput while maintaining availability in a storage service. In chain replication, nodes are arranged in a chain with a head and a tail. The writes are passed through this chain without affecting the performance of reads. The authors provide a great evaluation of the protocol and also compare it with other protocols such as primary/backup. One of the shortcomings of this protocol is that atency is poor because the writes must travel the entire length of the chain in series, while in primary-backup the replication can be done in parallel. 
+In this paper, the authors propose chain replication for storage services that need query and update mechanisms. This authors address the issue of achieving high throughput while maintaining availability in a storage service. In chain replication, nodes are arranged in a chain with a head and a tail. The writes are passed through this chain without affecting the performance of reads. The authors provide a great evaluation of the protocol and also compare it with other protocols such as primary/backup. One of the shortcomings of this protocol is that latency is poor because the writes must travel the entire length of the chain in series, while in primary-backup the replication can be done in parallel. 
 
 
 ## Discussion questions
@@ -45,12 +45,12 @@ Take a look at Figure 2 of the [RADOS paper](https://ceph.io/assets/pdfs/weil-ra
 #### Discussion summary for Q2
 
 
-1. This method would decrease latency due broadcasting to all middle nodes, but we lose out on the consistency guarantee of the original method. A caveat to this is that the tail needs to wait on all the middle nodes' commit messages before sending an ack, which can incur wait time overhead. Though, in the class discussion, it was brought up that the parallelism of the middle nodes sending their commit messages to the tail could make up for this. Also, what happens when tail fails? We need the head and tail to be dependable.
+1. This method would decrease latency due broadcasting to all middle nodes, but we lose out on the consistency guarantee of the original method. A caveat to this is that the tail needs to wait on all the middle nodes' commit messages before sending an ack, which can incur wait time overhead. Though, in the class discussion, it was brought up that the parallelism of the middle nodes sending their commit messages to the tail could make up for this. Also, what happens when the tail fails? We need the head and tail to be dependable.
 2. The broadcasting to the middle nodes is an improvement from chain replication due to the potential reduction in time to process updates in each node. The tail can quickly confirm the commit once it receives all commit messages, potentially speeding up the acknowledgment process to the head.
-3. Adding a broadcast mechanism increases system complexity, requiring careful handling of order, failures, and the broadcast process.
-4. Broadcasting updates and commit messages requires meticulous attention to consistency and ordering to ensure updates are applied correctly on all nodes.
-5. Parallel message broadcasting enhances performance but raises network traffic, posing potential issues in scenarios with limited bandwidth or high contention.
-6. Writes would be faster in this proposed method. However, the queries would take the same amount of time. 
+
+In both the proposed method and splay replication, the broadcast mechanism increases system complexity, requiring careful handling of order, failures, and the broadcast process. Broadcasting updates and commit messages require meticulous attention to consistency and ordering to is needed ensure updates are applied correctly on all nodes. Also, parallel message broadcasting enhances performance, but raises network traffic, posing potential issues in scenarios with limited bandwidth or high contention.
+
+It should be noted that in the proposed methods, only writes would be faster. Queries, which are requested directly to the tail, would take the same amount of time.
 
 ### Q3
 
@@ -59,17 +59,17 @@ The paper says, "Our current prototype is intended primarily for use in relative
 #### Discussion summary for Q3
 
 
-Working in "relatively homogeneous LAN clusters" means we can assume each node has similar computing power and that communication between nodes will have low latency. If we were to do this in a WAN network, the process of communicating along the chain of servers (which could be across the world) would take a long time. This makes providing strong consistency very costly and slow.
+Working in "relatively homogeneous LAN clusters" means we can assume each node has similar computing power and that communication between nodes will have low latency. This is opposed to if we were to do this in a WAN network, the process of communicating along the chain of servers (which could be across the world) would take a long time. This makes providing strong consistency very costly and slow.
 
 ## Errata
 
 Typos or other issues found in the paper:
 
-[TODO for scribes]
+N/A
 
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-[TODO for scribes]
+N/A
