@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-[TODO for scribes]
+This paper discusses the problem of reaching consensus in an asynchronous network model with a crash fault tolerance model. It details how it is impossible to create a consensus protocol in such a system that satisfies all three properties of agreement, validity, and termination. In fact, if even one processes is faulty in this system, it is impossible to guarantee all three of these properties. This is shown via a proof by contradiction of that a consensus protocol is totally correct (has all three properties), "...in spite of one fault." Its then briefly shown that is still possible to implement a consensus protocol that maintains at least some of the properties.
 
 ## Discussion questions
 
@@ -12,7 +12,7 @@ In class last time, we talked about the _validity_, _agreement_, and _terminatio
 
 #### Discussion summary for Q1
 
-[TODO for scribes]
+Agreement means all processes decide on the same value, validity means that this value will be one of values proposed by some process (not some arbitrary value), and termination means each correct process eventually decides on a value. With regards to the FLP definitions, these properties map to their concept of "partially correct" and "totally correct". Having "partial correctness" means that all processes share the same decision value (agreement), and this value will be either 0 or 1 (validity). This definition can be extended into "total correctness" by adding the condition that every run of the protocol is a deciding run (termination). Although, in the paper they bring up the notion of being "totally correct in spite of one fault", which only considers whether "admissible" runs are deciding runs. (An "admissible" run means only one process can fail, and that nonfaulty processes have guaranteed communication.)
 
 ### Q2
 
@@ -22,7 +22,7 @@ When reading theoretical papers, it is important to understand where certain ass
 
 #### Discussion summary for Q2
 
-[TODO for scribes]
+In the proof of Theorem 1 in Fischer, Lynch, and Paterson's paper, the concept of partial correctness is used in the initial stages of the argument. Specifically, the assumption of partial correctness is utilized in the discussion leading to Lemma 2. In the proof of Theorem 1, the assumption of partial correctness leads to the derivation that bivalent initial configurations must exist. This is because if all initial configurations were univalent, it would contradict the protocol's partial correctness. The assumption of a faulty process is used to show that in the presence of such a process, a protocol can't always guarantee a decision in a finite amount of time. This demonstrates the impossibility of a totally correct protocol in asynchronous systems with even one faulty process. These assumptions are key to the proof as they reflect real-world conditions in distributed systems, highlighting the fundamental challenge of achieving consensus in such environments.
 
 ### Q3
 
@@ -32,7 +32,7 @@ In the presented proof of the impossibility of consensus in the asynchronous net
 
 #### Discussion summary for Q3
 
-[TODO for scribes]
+If we were to assume the fail-stop model, it would be fairly simple to reach consensus. For example, if the consensus protocol is running, and a failure is detected, the system could just restart the protocol without including the failed processes. Of course, this would result in a potentially large slowdown, but consensus could certainly still be reached. For this reason, having a fail-stop fault model would essentially be the same as having consensus. The only problem with making this assumption is that it is something incredibly tricky to attain in an asynchronous network model, where fault detection is obscured by the fact messages can take arbitrarily long amounts of time to be received.
 
 
 ### Q4 (if time)
@@ -43,17 +43,17 @@ Despite the impossibility shown in the paper, in the conclusion, the authors cla
 
 #### Discussion summary for Q4 (if time)
 
-[TODO for scribes]
+Probabilistic Timeouts: Instead of having a strict, fixed timeout, you introduce a level of probability into the waiting process. By introducing this probabilistic element, you make the system more tolerant to occasional delays, reducing the chances of false suspicions.
 
 ## Errata
 
 Typos or other issues found in the paper:
 
-[TODO for scribes]
+N/A
 
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-[TODO for scribes]
+N/A
