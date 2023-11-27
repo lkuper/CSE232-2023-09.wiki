@@ -8,7 +8,11 @@
 
 ### Q1
 
-TBD
+Take a few minutes (no more than two or three) to skim through [the
+original Paxos
+paper](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf) that
+predated "Paxos Made Simple". Why do you think this paper was
+considered so hard to understand that it warranted a simpler rewrite?
 
 #### Discussion summary for Q1
 
@@ -16,7 +20,7 @@ TBD
 
 ### Q2
 
-TBD
+In section 2.4 of the paper, Lamport writes, "It’s easy to construct a scenario in which two proposers each keep issuing a sequence of proposals with increasing numbers, none of which are ever chosen." Draw a Lamport diagram illustrating such a scenario. (Try to do it without looking at the dueling-proposers diagram that we drew during lecture!)
 
 #### Discussion summary for Q2
 
@@ -24,7 +28,9 @@ TBD
 
 ### Q3
 
-TBD
+*(Contributed by Brian Mak)*
+
+It seems to me that even after a value has been chosen, a proposer can send another proposal with a higher proposal number and change the chosen value. Is this statement correct?
 
 #### Discussion summary for Q3
 
