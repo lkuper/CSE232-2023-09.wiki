@@ -36,6 +36,17 @@ It seems to me that even after a value has been chosen, a proposer can send anot
 
 [TODO for scribes]
 
+### Q4 (if time)
+
+In section 3 of the paper, Lamport writes: "Since failure of the leader and election of a new one should be rare events, the effective cost of executing a state machine command—that is, of achieving consensus on the command/value—is the cost of executing only phase 2 of the consensus algorithm."
+
+Why does Lamport say that in this state-machine scenario, we only have to be concerned about the cost of phase 2?
+
+#### Discussion summary for Q4 (if time)
+
+[TODO for scribes]
+
+
 ## Errata
 
 Typos or other issues found in the paper:
