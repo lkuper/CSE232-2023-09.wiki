@@ -27,7 +27,7 @@ In section 2.4 of the paper, Lamport writes, "It’s easy to construct a scenari
 #### Discussion summary for Q2
 
 Two proposers (p1, p2) send proposals one after another: p1 gets a promise from the acceptor, and by the time the accept request is sent by p1, p2 sends in a new proposal number instead of the one before which was rejected. That proposal number is greater than p1, so that gets a new promise, and the earlier accepted request gets rejected. This is how the loop continues where p1 and p2 keep sending in new proposal numbers greater than the one before and end up in an infinite loop.
-![img2](https://hackmd.io/_uploads/SyFqMTtST.png)
+![img2](https://github.com/lkuper/CSE232-2023-09/blob/main/assets/images/Nov27_Note11_Q2image.png)
 
 ### Q3
 
