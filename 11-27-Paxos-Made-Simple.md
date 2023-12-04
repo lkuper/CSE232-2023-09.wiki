@@ -2,7 +2,9 @@
 
 ## Paper overview
 
-[TODO for scribes]
+The paper discusses a simplified version of the Paxos algorithm to achieve consensus in a distributed system. This paper aims to present the protocol instead of justifying its implementation based on results. The Paxos algorithm uses a set of learner nodes, acceptor nodes, and proposer nodes. Communication between these three kinds of servers is responsible for reaching consensus in the system. The communication happens through messages that contain the value to be accepted and a message ID. The proposer servers send a message to a set of acceptor servers that decide whether they want to accept or reject the proposal. This decision is influenced by any previous proposals they might have accepted. When the acceptors finally accept a proposal number, a message is sent to the distinguished learners, which propagates the message to the other learners.
+
+In conclusion, consensus can be achieved through a two-stage majority-based approach: Prepare stage: Before voting, check whether a specific value has been agreed upon ( if it was chosen). Accept stage: Confirm the results through majority voting and let all learners learn. The paper also talks about how Paxos can be used many times to achieve consensus on values that come one after another.
 
 ## Discussion questions
 
@@ -16,7 +18,7 @@ considered so hard to understand that it warranted a simpler rewrite?
 
 #### Discussion summary for Q1
 
-[TODO for scribes]
+To explain the protocol, Lamport used an analogy of the Greek Parliament, introducing concepts like voting and ballots. Although it is a good analogy of how the protocol in a distributed system works, it is difficult to grasp and understand. The Greek Parliament terms and metaphors used make the paper considerably complicated. Additionally, he introduced a lot of mathematical notation and heavy proofs with little intuition other than the metaphor. The paper also lacks an intermediate explanation between the story and the practical usage of the algorithm, leading to a considerable gap. A well-defined structure is missing, which makes it challenging to understand the course of contents of the paper. Moreover, the original paper doesn’t discuss Computer Science until section 4. It’s long before the actual content, so readers have difficulty getting it.
 
 ### Q2
 
@@ -24,7 +26,8 @@ In section 2.4 of the paper, Lamport writes, "It’s easy to construct a scenari
 
 #### Discussion summary for Q2
 
-[TODO for scribes]
+Two proposers (p1, p2) send proposals one after another: p1 gets a promise from the acceptor, and by the time the accept request is sent by p1, p2 sends in a new proposal number instead of the one before which was rejected. That proposal number is greater than p1, so that gets a new promise, and the earlier accepted request gets rejected. This is how the loop continues where p1 and p2 keep sending in new proposal numbers greater than the one before and end up in an infinite loop.
+![img2](https://hackmd.io/_uploads/SyFqMTtST.png)
 
 ### Q3
 
@@ -34,7 +37,7 @@ It seems to me that even after a value has been chosen, a proposer can send anot
 
 #### Discussion summary for Q3
 
-[TODO for scribes]
+No, it’s not correct. Axiom P2  states that any higher-numbered proposer must have the same value. Algorithmically, if a value has been chosen, the proposers will get messages back from the acceptors with that proposal number and its value attached, then the proposer can only send Accept messages with this value. Since a value has already been chosen, acceptors are not able to renegade on a “chosen” value in phase 2.
 
 ### Q4 (if time)
 
@@ -44,18 +47,18 @@ Why does Lamport say that in this state-machine scenario, we only have to be con
 
 #### Discussion summary for Q4 (if time)
 
-[TODO for scribes]
+We can actually skip phase 1. This is because phase one does soft leader election, and if there is already a leader, the prepare/promise messages are unnecessary. We can use phase 1 settings and continue with phase 2.
 
 
 ## Errata
 
 Typos or other issues found in the paper:
 
-[TODO for scribes]
+NA
 
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-[TODO for scribes]
+NA
