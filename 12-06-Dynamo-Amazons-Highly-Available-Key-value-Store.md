@@ -12,7 +12,7 @@ The Dynamo paper emphasizes *configurability* as one of Dynamo's design goals, b
 
 #### Discussion summary for Q1
 
-[TODO for scribes]
+The main configuration is discussed in Section 4.5. The quorum system for reading and writing. If you have a higher value of R and Ws... Example application: setting the W to number of nodes and R to one, this is an example of primary back-up. For when you really need safety? Checking out, and the payment has to go through. The two main parameters are R (read quorum) and W (write quorum). If W is set equal to N (the total number of nodes), then the system needs to write to all nodes, which implies no tolerance for failure and ensures strong consistency. On the other hand, if the system is mostly read-oriented with fewer writes, setting a lower W value (like W=1) enhances availability but may lead to inconsistency in read results due to different versions of data being present. Dynamo recommends a configuration of R=2 and W=2 in a system with N=3 nodes. R+W>N, in this case, 4>3, ensures that a read operation following a write operation retrieves the most recent write, thereby maintaining read your write consistency. This configuration choice between prioritizing reads or writes depends on the application's requirements. For instance, in the shopping cart scenario, prioritizing write operations (ensuring writes are successful) is crucial for a good user experience, and it’s more important to have writes because you want to prioritize consistency. Set R to 1 and W to the number of replicas for storing all the products and for showing all the products on promotion. For shopping cart, combine versions. “Last write wins” for making sure that when a customer starts to use the site and how long they use the site for is correct. A product is included two times instead of not at all in a shopping cart. Many versions of tracking a package where the most latest version is picked.
 
 ### Q2
 
@@ -22,7 +22,7 @@ The paper is quite emphatic about the number 99.9.  For example, Section 2.2 of 
 
 #### Discussion summary for Q2
 
-[TODO for scribes]
+SLA: service-level agreement, think of it in terms of IT–if you’re providing IT services for customers, and something goes out, your SLA says, 'We’ll have your system back on in x amount of time.' A promise from the service to the client, or also from the client to service? With 99.9% of the time, 0.1% of the time, you can have a failure with the SLA. Distribution of the 99.9 percentile is … is it a global distribution, generally, etc.? We assume they’re talking about a global-wide distribution. Any operation which they’re to solve with this particular method, 99.9% it’s successful. 0.1% of the time you may try to load your shopping cart very slowly. Alternatives: you could say there’s a failure probability that is negligible in a polynomial. They are expressing it in terms of success probability, versus failure probability. In customer service, it’s better to focus on your success rate, not your failure rate. An SLA is a feature that Dynamo provides that the person using Dynamo particularly wants. 99.9th percentile is the best because its the edge cases where something unexpected happens which allows them to test and take care of those edge cases. Some alternative ways are 'average, mean, and expected variance' which doesn’t work as well as the 99.9th percentile. The average typically will work well but using the 99.9th percentile is better for catching the worst scenarios of requests. 99.9 because the 100th will probably be errors that can’t be fixed at all so 99.9 is better.
 
 ### Q3
 
@@ -34,7 +34,7 @@ Why does this merge need to be handled at the application level instead of at th
 
 #### Discussion summary for Q3
 
-[TODO for scribes]
+At the Dynamo level, by default it’s using vector clocks. For all the business level intelligence, it doesn’t have the business context of why they’re retrieving that data. From a user-perspective, as long as you 'see' a unified shopping cart, you need liveness versus safety. The reason they’re making these decisions is so that you can have write availability all of the time. If you have to wait for a centralized update, that can create a problem. Example of git conflict. The design is for the application the merges. Since it was using vector clocks, Dynamo would give priority to the vector clocks? By default, it’s sending both the versions to the application. Application-by-application basis. The benefits are that the application-base has context, better for system implementation and efficiency. If it’s done at the Dynamo level, you don’t have to have conflict resolution. If the application doesn’t handle the merge mechanism, Dynamo relies on two default strategies: vector clocks or the Last Writer Wins (LWW) policy at the data store level. Handling merges at the application level allows processing to be done at the edge of the network, but the disadvantage is that we must trust the client. This is relevant in Dynamo's use case, as it is used internally within Amazon's services, so trust is assumed for all the nodes. The advantage of merging at the data store level is the simplicity of implementation, as LWW is a straightforward, default approach. Yet, this might not always be suitable for all types of data and could result in potential data loss or oversimplification in conflict resolution. Merge is not allowed in 'data store' because it is too hard to do in a 'data store' when looking at 'simple policies'. There can also be problems with availability in 'data stores' making it more difficult to do merges. If there is no merge in the application, then the 'data store' will just be able to do a 'simple policy' like 'last write wins'.
 
 ### Q4 (if time)
 
@@ -44,7 +44,8 @@ If you did this, would the resulting data store *also* ensure eventual consisten
 
 ### Discussion summary for Q4 (if time)
 
-[TODO for scribes]
+Dynamo by default doesn’t ensure total or causal order. If you add A, then B, then C, they will be added in the correct order. The other group concluded that there is no way of knowing whether things are in the right order in the end. So there's differing opinions
+Additionally, not all groups discussed this question.
 
 ## Errata
 
