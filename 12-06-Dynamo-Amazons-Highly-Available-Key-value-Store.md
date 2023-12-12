@@ -2,7 +2,8 @@
 
 ## Paper overview
 
-[TODO for scribes]
+This paper looks at Dynamo, which is a distributed data storage solution developed by Amazon and specific to Amazon's internal services. It is designed to handle the vast amount of read and write operations across Amazons global footprint, and is flexible to support the various types of services available. Dynamo is called highly reliable and accessible, even when their are network and/or device failures. Dynamo distributes data across a network of nodes, and are replicated across multiple nodes for fault tolerance. There are many mechanisms within Dynamo like consistent hashing and its conflict resolution mechanism, where data version conflicts are resolved using vector clocks to track updates. If conflicts still occur, then it uses Last Write Wins (LWW) at the data store level, which is primarily for a developer's ease of use due to its simplicity. It also has quorum consistency, where read and write operations are configurable by a certain number of nodes. Further still, Dynamo uses Merkle trees for checking data integrity instead of sending the entire state across a network and can check hashes of leaf nodes or their parent nodes. All these mechanisms are what make Dynamo so useful for data storage. The paper goes over these topics, though in its analysis, it leaves out some details, like their actual performance with real numbers, specific to Amazon.
+
 
 ## Discussion questions
 
@@ -51,11 +52,11 @@ Additionally, not all groups discussed this question.
 
 Typos or other issues found in the paper:
 
-[TODO for scribes]
+N/A
 
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-[TODO for scribes]
+N/A
