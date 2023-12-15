@@ -49,8 +49,8 @@ If you did this, would the resulting data store *also* ensure eventual consisten
 
 ### Discussion summary for Q4 (if time)
 
-Dynamo by default doesn’t ensure total or causal order. If you add A, then B, then C, they will be added in the correct order. The other group concluded that there is no way of knowing whether things are in the right order in the end. So there's differing opinions.
-Additionally, not all groups discussed this question.
+Dynamo by default doesn’t ensure total or causal order. If you add A, then B, then C, they will be added in the correct order. CBCAST also doesn’t provide a total order since broadcasts can arrive in different orders between two nodes. If we used Lamport’s trick where we can break ties based on the host id then maybe we can break ties. Lindsey says that while a tie breaker would solve the problem, we aren’t provided one, so CBCAST alone wouldn’t provide total ordering. The other group concluded that there is no way of knowing whether things are in the right order in the end. 
+Note: Not all groups discussed this question.
 
 ## Errata
 
